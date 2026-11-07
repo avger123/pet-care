@@ -1,4 +1,4 @@
-package gr.hua.pet_care;
+package gr.hua.petcare;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
