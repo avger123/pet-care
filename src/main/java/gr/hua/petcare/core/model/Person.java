@@ -7,8 +7,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "person")
-@Inheritance(strategy = InheritanceType.JOINED)
-public abstract class Person {
+public class Person {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
@@ -33,6 +32,21 @@ public abstract class Person {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "person_type", nullable = false)
+    private PersonType personType;
+
+    // All args Constructor for creating a new Person
+    public Person(String firstName, String lastName, String email, String mobileNumber, PersonType personType) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.mobileNumber = mobileNumber;
+        this.personType = personType;
+    }
+
+    // No args Constructor for JPA
+    public Person() {}
 
     // Getters
     public Long getId() {
@@ -63,8 +77,8 @@ public abstract class Person {
         return createdAt;
     }
 
-    protected Person() {
-        // Default constructor for JPA
+    public PersonType getPersonType() {
+        return personType;
     }
 
     // Setters
@@ -82,6 +96,10 @@ public abstract class Person {
 
     public void setMobileNumber(String mobileNumber) {
         this.mobileNumber = mobileNumber;
+    }
+
+    public void setPersonType(PersonType personType) {
+        this.personType = personType;
     }
 
     // might add toString hashCode and equals methods if needed
