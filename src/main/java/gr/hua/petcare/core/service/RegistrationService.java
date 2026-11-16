@@ -1,5 +1,8 @@
 package gr.hua.petcare.core.service;
 
-public interface RegistrationService {
+import gr.hua.petcare.core.service.model.ClientRegistrationRequest;
+import gr.hua.petcare.core.service.model.RegistrationResult;
 
+public interface RegistrationService {
+    RegistrationResult registerClient(final ClientRegistrationRequest request);
 }
