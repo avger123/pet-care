@@ -10,7 +10,7 @@ public class PersonMapper {
          if(person == null){
             return null;
         }
-        final PersonView personView = new PersonView(
+        return new PersonView(
                 person.getId(),
                 person.getFirstName(),
                 person.getLastName(),
@@ -18,7 +18,6 @@ public class PersonMapper {
                 person.getMobileNumber(),
                 person.getPersonType()
         );
-        return personView;
     }
 }
 

@@ -1,6 +1,6 @@
 spring:
   application:
-    name:pet-care
+    name: pet-care
 
   datasource:
     url: jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}

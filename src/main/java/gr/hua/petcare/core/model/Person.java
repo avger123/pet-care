@@ -36,14 +36,15 @@ public class Person {
     @Column(name = "person_type", nullable = false)
     private PersonType personType;
 
-    // All args Constructor for creating a new Person
-    public Person(String firstName, String lastName, String email, String mobileNumber, PersonType personType) {
+    // All args Constructor for creating a new Client
+    public Person(String firstName, String lastName, String email, String mobileNumber, String encodedPassword) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.mobileNumber = mobileNumber;
-        this.personType = personType;
-    }
+        this.encodedPassword = encodedPassword;
+        this.personType = PersonType.CLIENT;
+        }
 
     // No args Constructor for JPA
     public Person() {}
@@ -69,9 +70,6 @@ public class Person {
         return mobileNumber;
     }
 
-    public String getEncodedPassword() {
-        return encodedPassword;
-    }
 
     public Instant getCreatedAt() {
         return createdAt;
@@ -98,9 +96,13 @@ public class Person {
         this.mobileNumber = mobileNumber;
     }
 
-    public void setPersonType(PersonType personType) {
-        this.personType = personType;
+
+    // This method is used to change the encoded password of the person. It is important to ensure that the new password is properly encoded before calling this method.
+    public void changeEncodedPassword(String encodedPassword) {
+        this.encodedPassword = encodedPassword;
     }
+
+
 
     // might add toString hashCode and equals methods if needed
 
