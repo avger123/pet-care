@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PetCare - Register</title>
+</head>
+<body>
+
+<h1>Create your PetCare account</h1>
+
+<p th:if="${errorMessage}"
+   th:text="${errorMessage}"></p>
+
+<form th:action="@{/register}"
+      th:object="${clientRegistrationRequest}"
+      method="post">
+
+    <label>First name</label>
+    <input type="text" th:field="*{firstName}" required>
+
+    <label>Last name</label>
+    <input type="text" th:field="*{lastName}" required>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" required>
+
+    <label>Mobile number</label>
+    <input type="tel" th:field="*{mobileNumber}" required>
+
+    <label>Password</label>
+    <input type="password" th:field="*{rawPassword}" required>
+
+    <label>Confirm password</label>
+    <input type="password" th:field="*{confirmRawPassword}" required>
+
+    <button type="submit">Register</button>
+
+</form>
+
+</body>
+</html>

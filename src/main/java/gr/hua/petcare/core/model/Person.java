@@ -43,7 +43,7 @@ public class Person {
         this.email = email;
         this.mobileNumber = mobileNumber;
         this.encodedPassword = encodedPassword;
-        this.personType = PersonType.CLIENT;
+        this.personType = PersonType.CLIENT; // Default person type for new registrations
         }
 
     // No args Constructor for JPA

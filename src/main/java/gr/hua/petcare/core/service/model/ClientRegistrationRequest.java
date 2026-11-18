@@ -1,5 +1,6 @@
 package gr.hua.petcare.core.service.model;
 
+import gr.hua.petcare.core.model.PersonType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -28,5 +29,4 @@ public record ClientRegistrationRequest(
     String rawPassword,
     @NotBlank
     String confirmRawPassword
-) {
-}
+) {}
