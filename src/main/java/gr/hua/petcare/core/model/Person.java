@@ -2,6 +2,7 @@ package gr.hua.petcare.core.model;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 
@@ -70,6 +71,7 @@ public class Person {
         return mobileNumber;
     }
 
+    public String getEncodedPassword() { return encodedPassword; }
 
     public Instant getCreatedAt() {
         return createdAt;
