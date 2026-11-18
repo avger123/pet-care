@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PetCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        header a {
+            color: white;
+            margin-left: 15px;
+        }
+
+        .container {
+            width: 800px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 20px 30px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 8px 16px;
+            margin-right: 10px;
+            background-color: #2e7d32;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <b>PetCare</b>
+    <span style="float: right;">
+        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/register}">Register</a>
+    </span>
+</header>
+
+<div class="container">
+    <h1>Welcome to PetCare</h1>
+    <p>PetCare is a system for managing veterinary appointments and pet history.</p>
+
+    <h3>Pet owners can:</h3>
+    <ul>
+        <li>Register their pets</li>
+        <li>Book appointments with a veterinarian</li>
+        <li>See the history of visits and vaccinations</li>
+    </ul>
+
+    <h3>Veterinarians can:</h3>
+    <ul>
+        <li>Set their availability</li>
+        <li>Confirm or cancel appointments</li>
+        <li>Add notes and treatments</li>
+    </ul>
+
+    <div class="buttons">
+        <a th:href="@{/register}">Register</a>
+        <a th:href="@{/login}">Login</a>
+    </div>
+</div>
+
+</body>
+</html>
