@@ -10,6 +10,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.Objects;
 
 @Controller
 public class ClientRegistrationController {
@@ -34,15 +37,29 @@ public class ClientRegistrationController {
             @ModelAttribute("clientRegistrationRequest")
             final ClientRegistrationRequest request,
             final BindingResult bindingResult,
-            final Model model
+            final Model model,
+            final RedirectAttributes redirectAttributes
     ) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("clientRegistrationRequest", request);
             return "register";
         }
+        if (!Objects.equals(request.rawPassword(), request.confirmRawPassword())) {
+            bindingResult.rejectValue(
+                    "confirmRawPassword",
+                    "password.mismatch",
+                    "Passwords do not match."
+            );
+
+            return "register";
+        }
         final RegistrationResult result = registrationService.registerClient(request);
 
         if (result.created()) {
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "Registration successful! You can now log in."
+            );
             return "redirect:/login";
         }
         model.addAttribute("clientRegistrationRequest", request);

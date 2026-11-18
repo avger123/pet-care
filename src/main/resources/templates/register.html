@@ -1,42 +1,136 @@
-
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>PetCare - Register</title>
+    <title>Client Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div class="registration-container">
 
-<h1>Create your PetCare account</h1>
+        <h1>Register</h1>
 
-<p th:if="${errorMessage}"
-   th:text="${errorMessage}"></p>
+        <!-- General service error -->
+        <div th:if="${errorMessage}"
+             class="error-message"
+             th:text="${errorMessage}">
+        </div>
 
-<form th:action="@{/register}"
-      th:object="${clientRegistrationRequest}"
-      method="post">
+        <form th:action="@{/register}"
+              th:object="${clientRegistrationRequest}"
+              method="post">
 
-    <label>First name</label>
-    <input type="text" th:field="*{firstName}" required>
+            <!-- First name -->
+            <div class="form-group">
+                <label for="firstName">First Name</label>
 
-    <label>Last name</label>
-    <input type="text" th:field="*{lastName}" required>
+                <input type="text"
+                       id="firstName"
+                       th:field="*{firstName}"
+                       required
+                       maxlength="50">
 
-    <label>Email</label>
-    <input type="email" th:field="*{email}" required>
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('firstName')}"
+                   th:errors="*{firstName}">
+                </p>
+            </div>
 
-    <label>Mobile number</label>
-    <input type="tel" th:field="*{mobileNumber}" required>
+            <!-- Last name -->
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
 
-    <label>Password</label>
-    <input type="password" th:field="*{rawPassword}" required>
+                <input type="text"
+                       id="lastName"
+                       th:field="*{lastName}"
+                       required
+                       maxlength="50">
 
-    <label>Confirm password</label>
-    <input type="password" th:field="*{confirmRawPassword}" required>
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('lastName')}"
+                   th:errors="*{lastName}">
+                </p>
+            </div>
 
-    <button type="submit">Register</button>
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email</label>
 
-</form>
+                <input type="email"
+                       id="email"
+                       th:field="*{email}"
+                       required>
 
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}">
+                </p>
+            </div>
+
+            <!-- Mobile -->
+            <div class="form-group">
+                <label for="mobileNumber">Mobile Number</label>
+
+                <input type="tel"
+                       id="mobileNumber"
+                       th:field="*{mobileNumber}"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('mobileNumber')}"
+                   th:errors="*{mobileNumber}">
+                </p>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="rawPassword">Password</label>
+                <div>
+                    <input type="password"
+                           id="rawPassword"
+                           name="rawPassword"
+                           required
+                           minlength="8"
+                           autocomplete="new-password">
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('rawPassword', this)">
+                        Show
+                    </button>
+                </div>
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('rawPassword')}"
+                   th:errors="*{rawPassword}">
+                </p>
+            </div>
+
+            <!-- Confirm password -->
+            <div class="form-group">
+                <label for="confirmRawPassword">Confirm Password</label>
+                <div>
+                    <input type="password"
+                           id="confirmRawPassword"
+                           name="confirmRawPassword"
+                           required
+                           minlength="8"
+                           autocomplete="new-password">
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('ConfirmRawPassword', this)">
+                        Show
+                    </button>
+                </div>
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('confirmRawPassword')}"
+                   th:errors="*{confirmRawPassword}">
+                </p>
+            </div>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+    </div>
+<script th:src="@{/js/password.js}"></script>
 </body>
 </html>
