@@ -12,5 +12,5 @@ public class ClientDashboardController {
     public String showDashboard() {
         return "client/dashboard";
     }
-    
+
 }
