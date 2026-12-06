@@ -1,7 +1,9 @@
 spring:
   application:
     name: pet-care
-
+    jwt:
+      jwtSecret: ${JWT_SECRET}
+      expirationSeconds: 3600
   datasource:
     url: jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}
     username: ${DB_USERNAME}
