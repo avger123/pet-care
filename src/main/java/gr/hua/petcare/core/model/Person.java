@@ -2,6 +2,7 @@ package gr.hua.petcare.core.model;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 
@@ -44,7 +45,17 @@ public class Person {
         this.mobileNumber = mobileNumber;
         this.encodedPassword = encodedPassword;
         this.personType = PersonType.CLIENT; // Default person type for new registrations
-        }
+    }
+
+    // All args Constructor for creating a new Person with a specific person type
+    public Person(String firstName, String lastName, String email, String mobileNumber, String encodedPassword, PersonType personType) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.mobileNumber = mobileNumber;
+        this.encodedPassword = encodedPassword;
+        this.personType = personType; // Allow setting person type for other roles
+    }
 
     // No args Constructor for JPA
     public Person() {}
@@ -70,6 +81,7 @@ public class Person {
         return mobileNumber;
     }
 
+    public String getEncodedPassword() { return encodedPassword; }
 
     public Instant getCreatedAt() {
         return createdAt;

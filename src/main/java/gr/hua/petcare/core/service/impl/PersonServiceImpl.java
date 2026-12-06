@@ -17,6 +17,11 @@ import org.springframework.stereotype.Service;
 import java.util.Locale;
 import java.util.Objects;
 
+/**
+ * Service implementation for handling person-related operations, including client registration.
+ * This class implements the RegistrationService interface and provides the logic for registering new clients.
+ */
+
 @Service
 public class PersonServiceImpl implements RegistrationService {
 
