@@ -1,12 +1,21 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Client Dashboard</title>
 </head>
-    <body>
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Logout</button>
-        </form>
-    </body>
+<body>
+
+<h1>Client Dashboard</h1>
+
+<a th:href="@{/client/pets/register}">
+    <button type="button">Register a Pet</button>
+</a>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+
+</body>
 </html>

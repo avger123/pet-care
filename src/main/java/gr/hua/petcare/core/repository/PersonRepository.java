@@ -11,6 +11,5 @@ public interface PersonRepository extends JpaRepository<Person, Long> {
     boolean existsByMobileNumber(String mobileNumber);
     boolean existsByEmail(String email);
     Optional<Person> findByEmail(String email);
-
     int countByPersonType(PersonType personType);
 }

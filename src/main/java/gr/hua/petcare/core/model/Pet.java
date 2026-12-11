@@ -54,4 +54,28 @@ public class Pet {
         this.owner = owner;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public PetSpecies getSpecies() {
+        return species;
+    }
+
+    public PetGender getGender() {
+        return gender;
+    }
+
+    public String getBreed() {
+        return breed;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
 }
