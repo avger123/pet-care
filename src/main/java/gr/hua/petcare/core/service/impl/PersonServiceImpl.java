@@ -42,8 +42,6 @@ public class PersonServiceImpl implements RegistrationService {
     @Override
     public RegistrationResult registerClient(final ClientRegistrationRequest request) {
         if (request == null) {
-            // We don't need to log this because it indicated a programming error in the caller's code,
-            // not an issue with the registration process itself.
             throw new IllegalArgumentException("ClientRegistrationRequest cannot be null");
         }
 

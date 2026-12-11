@@ -5,6 +5,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "person")
@@ -36,6 +38,7 @@ public class Person {
     @Enumerated(EnumType.STRING)
     @Column(name = "person_type", nullable = false)
     private PersonType personType;
+
 
     // All args Constructor for creating a new Client
     public Person(String firstName, String lastName, String email, String mobileNumber, String encodedPassword) {
