@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Details</title>
+</head>
+<body>
+
+<h1>Pet Details</h1>
+
+<section>
+    <h2 th:text="${pet.name}">Pet Name</h2>
+
+    <dl>
+        <dt>Species</dt>
+        <dd th:text="${pet.species}">Species</dd>
+
+        <dt>Breed</dt>
+        <dd th:text="${pet.breed != null ? pet.breed : 'Not specified'}">
+            Breed
+        </dd>
+
+        <dt>Gender</dt>
+        <dd th:text="${pet.gender}">Gender</dd>
+
+        <dt>Date of Birth</dt>
+        <dd th:text="${pet.birthDate != null ? #temporals.format(pet.birthDate, 'dd/MM/yyyy') : 'Not specified'}">
+            Date of Birth
+        </dd>
+    </dl>
+</section>
+
+<nav>
+    <a th:href="@{/client/pets}">Back to My Pets</a>
+    <a th:href="@{/client/dashboard}">Dashboard</a>
+</nav>
+
+</body>
+</html>

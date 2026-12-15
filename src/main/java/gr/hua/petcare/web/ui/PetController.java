@@ -11,11 +11,10 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+@RequestMapping("/client/pets")
 @Controller
 public class PetController {
 
@@ -28,7 +27,7 @@ public class PetController {
         this.petService = petService;
     }
 
-    @GetMapping("/client/pets/register")
+    @GetMapping("/register")
     public String showRegistrationForm(Model model) {
         model.addAttribute(
                 "petRegistrationRequest",
@@ -41,7 +40,7 @@ public class PetController {
         return "client/register-pet";
     }
 
-    @PostMapping("/client/pets/register")
+    @PostMapping("/register")
     @PreAuthorize("hasRole('CLIENT')")
     public String registerPet(
             @Valid @ModelAttribute("petRegistrationRequest") final PetRegistrationRequest request,
@@ -65,5 +64,30 @@ public class PetController {
         );
 
         return "redirect:/client/dashboard";
+    }
+
+    @GetMapping
+    @PreAuthorize("hasRole('CLIENT')")
+    public String viewPets(
+            @AuthenticationPrincipal final PetCareUserDetails userDetails,
+            final Model model
+    ) {
+        model.addAttribute(
+                "pets", petService.getPetsByOwnerId(userDetails.getId())
+        );
+        return "client/pets";
+    }
+
+    @GetMapping("/{petId}")
+    @PreAuthorize("hasRole('CLIENT')")
+    public String viewPetDetails(
+            @AuthenticationPrincipal final PetCareUserDetails userDetails,
+            final Model model,
+            @PathVariable final Long petId
+    ) {
+        model.addAttribute(
+                "pet", petService.viewPetDetails(petId, userDetails.getId())
+        );
+        return "client/pet-details";
     }
 }

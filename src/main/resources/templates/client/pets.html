@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pets</title>
+
+    <style>
+        .pets-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .pet-card {
+            display: block;
+            width: 220px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-decoration: none;
+            color: inherit;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .pet-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .pet-card h2 {
+            margin-top: 0;
+        }
+
+        .pet-card p {
+            margin: 8px 0;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>My Pets</h1>
+
+<p th:if="${#lists.isEmpty(pets)}">
+    You haven't registered any pets yet.
+</p>
+
+<div class="pets-container" th:unless="${#lists.isEmpty(pets)}">
+
+    <a class="pet-card"
+       th:each="pet : ${pets}"
+       th:href="@{/client/pets/{petId}(petId=${pet.id})}">
+
+        <h2 th:text="${pet.name}">Pet name</h2>
+
+        <p>
+            <strong>Species:</strong>
+            <span th:text="${pet.species}">Species</span>
+        </p>
+
+        <p>
+            <strong>Breed:</strong>
+            <span th:text="${pet.breed != null ? pet.breed : 'Not specified'}">
+                Breed
+            </span>
+        </p>
+
+        <p>
+            <strong>Gender:</strong>
+            <span th:text="${pet.gender}">Gender</span>
+        </p>
+
+        <small>View details →</small>
+    </a>
+
+</div>
+
+<div class="actions">
+    <a th:href="@{/client/pets/register}">
+        <button type="button">Register Another Pet</button>
+    </a>
+
+    <a th:href="@{/client/dashboard}">
+        <button type="button">Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>
