@@ -30,6 +30,13 @@
             Date of Birth
         </dd>
     </dl>
+
+    <form th:action="@{/client/pets/{petId}/delete(petId=${pet.id})}"
+          method="post"
+          onsubmit="return confirm('Are you sure you want to delete this pet?');">
+
+        <button type="submit">Delete Pet</button>
+    </form>
 </section>
 
 <nav>

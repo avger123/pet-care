@@ -76,11 +76,14 @@
             <strong>Gender:</strong>
             <span th:text="${pet.gender}">Gender</span>
         </p>
-
         <small>View details →</small>
     </a>
 
 </div>
+
+<p th:if="${successMessage}"
+   th:text="${successMessage}">
+</p>
 
 <div class="actions">
     <a th:href="@{/client/pets/register}">

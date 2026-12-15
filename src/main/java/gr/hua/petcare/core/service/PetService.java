@@ -11,4 +11,6 @@ public interface PetService {
     List<PetView> getPetsByOwnerId(Long ownerId);
 
     PetView viewPetDetails(final Long petId, final Long ownerId);
+
+    void deletePet(Long ownerId, Long petId);
 }

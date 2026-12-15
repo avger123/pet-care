@@ -90,4 +90,19 @@ public class PetController {
         );
         return "client/pet-details";
     }
+
+    @PostMapping("/{petId}/delete")
+    @PreAuthorize("hasRole('CLIENT')")
+    public String deletePet(
+            @AuthenticationPrincipal final PetCareUserDetails userDetails,
+            @PathVariable final Long petId,
+            final RedirectAttributes redirectAttributes
+    ) {
+        petService.deletePet(userDetails.getId(), petId);
+        redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Pet deleted successfully!"
+        );
+        return "redirect:/client/pets";
+    }
 }

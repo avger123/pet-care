@@ -8,5 +8,5 @@ import java.util.Optional;
 
 public interface PetRepository  extends JpaRepository<Pet, Long> {
     List<Pet> findAllByOwnerIdOrderByNameAsc(Long ownerId);
-    Optional<Pet> findPetByOwnerId(Long petId, Long ownerId);
+    Optional<Pet> findByIdAndOwner_Id(Long petId, Long ownerId);
 }

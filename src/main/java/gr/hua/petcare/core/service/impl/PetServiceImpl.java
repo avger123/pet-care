@@ -85,10 +85,28 @@ public class PetServiceImpl implements PetService {
             throw new IllegalArgumentException("Owner id cannot be null");
         }
 
-        final Pet pet = petRepository.findPetByOwnerId(ownerId, petId)
+        final Pet pet = petRepository.findByIdAndOwner_Id(petId, ownerId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Pet with id " + petId + " not found for owner with id " + ownerId));
 
         return petMapper.convertPetToPetView(pet);
+    }
+
+    @Transactional
+    public void deletePet(final Long ownerId, final Long petId) {
+        if(ownerId == null){
+            throw new IllegalArgumentException("Owner id cannot be null");
+        }
+        if(petId == null){
+            throw new IllegalArgumentException("Pet id cannot be null");
+        }
+
+        final Pet pet = petRepository.findByIdAndOwner_Id(petId, ownerId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Pet with id " + petId + " not found for owner with id " + ownerId));
+
+        petRepository.delete(pet);
+
+        logger.info("Pet with id {} deleted successfully for owner with id {}", petId, ownerId);
     }
 }
