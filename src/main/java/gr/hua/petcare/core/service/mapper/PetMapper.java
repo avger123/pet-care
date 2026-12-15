@@ -6,13 +6,14 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class PetMapper {
-    public static PetView convertPetToPetView(Pet pet) {
+    public PetView convertPetToPetView(Pet pet) {
         return new PetView(
                 pet.getId(),
                 pet.getName(),
                 pet.getSpecies(),
                 pet.getBreed(),
-                pet.getGender()
+                pet.getGender(),
+                pet.getBirthDate()
         );
     }
 }

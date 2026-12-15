@@ -16,6 +16,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class PetServiceImpl implements PetService {
 
@@ -62,5 +64,49 @@ public class PetServiceImpl implements PetService {
         logger.info("Pet registered successfully with id: {}", petView.id());
 
         return petView;
+    }
+
+    @Transactional(readOnly = true)
+    public List<PetView> getPetsByOwnerId(final Long ownerId) {
+        if(ownerId == null){
+            throw new IllegalArgumentException("Owner id cannot be null");
+        }
+        final List<Pet> pets = petRepository.findAllByOwnerIdOrderByNameAsc(ownerId);
+        return pets.stream()
+                .map(petMapper::convertPetToPetView)
+                .toList();
+    }
+
+    public PetView viewPetDetails(final Long petId, final Long ownerId) {
+        if(petId == null){
+            throw new IllegalArgumentException("Pet id cannot be null");
+        }
+        if(ownerId == null){
+            throw new IllegalArgumentException("Owner id cannot be null");
+        }
+
+        final Pet pet = petRepository.findByIdAndOwner_Id(petId, ownerId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Pet with id " + petId + " not found for owner with id " + ownerId));
+
+        return petMapper.convertPetToPetView(pet);
+    }
+
+    @Transactional
+    public void deletePet(final Long ownerId, final Long petId) {
+        if(ownerId == null){
+            throw new IllegalArgumentException("Owner id cannot be null");
+        }
+        if(petId == null){
+            throw new IllegalArgumentException("Pet id cannot be null");
+        }
+
+        final Pet pet = petRepository.findByIdAndOwner_Id(petId, ownerId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Pet with id " + petId + " not found for owner with id " + ownerId));
+
+        petRepository.delete(pet);
+
+        logger.info("Pet with id {} deleted successfully for owner with id {}", petId, ownerId);
     }
 }

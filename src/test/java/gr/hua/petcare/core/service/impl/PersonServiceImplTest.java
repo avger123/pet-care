@@ -111,16 +111,29 @@ class PersonServiceImplTest {
 
     }
 
-//    @Test
-//    @DisplayName("Test registerClient method with invalid input")
-//    void failureRegisterClient() {
-//
-//        // Arrange
-//
-//
-//        // Act
-//
-//        // Assert
-//    }
+    @Test
+    @DisplayName("Test registerClient fails when passwords do not match")
+    void failRegisterClientWhenPasswordsDoNotMatch() {
+
+        // Arrange
+        ClientRegistrationRequest mismatchedPasswordRequest = new ClientRegistrationRequest(
+                "John",
+                "Doe",
+                "john.doe@example.com",
+                "1234567890",
+                "password123",
+                "differentPassword"
+        );
+
+        // Act
+        RegistrationResult result = personService.registerClient(mismatchedPasswordRequest);
+
+        // Assert
+        assertNotNull(result);
+        assertFalse(result.created());
+        assertEquals("Passwords do not match.", result.message());
+        assertNull(result.personView());
+        verifyNoInteractions(personRepository, passwordEncoder, personMapper);
+    }
 
 }
